@@ -1,5 +1,5 @@
-const CACHE='kursor-public-shell-v4-7-0';
-const FILES=['./index.html','./kursor.js?v=4.7.0','./kursor.css?v=4.7.0','./manifest.webmanifest?v=4.7.0','./icon-192.png?v=4.7.0','./icon-512.png?v=4.7.0'];
+const CACHE='kursor-public-shell-v4-8-0';
+const FILES=['./index.html','./kursor.js?v=4.8.0','./kursor.css?v=4.8.0','./manifest.webmanifest?v=4.8.0','./icon-192.png?v=4.8.0','./icon-512.png?v=4.8.0'];
 const scope=new URL(self.registration.scope);
 const url=x=>new URL(x,scope).href;
 const shell=url('./index.html');
@@ -22,8 +22,8 @@ self.addEventListener('fetch',event=>{
   event.respondWith((async()=>{
     const c=await caches.open(CACHE);
     if(!navigation){const hit=await c.match(u.href);if(hit)return hit;const res=await fetch(r);if(res.ok)await c.put(u.href,res.clone());return res;}
-    const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),6000);
+    const cached=await c.match(shell);const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),cached?1800:12000);
     try{const res=await fetch(r,{cache:'no-cache',signal:ctrl.signal});if(!res.ok)throw Error('HTTP '+res.status);await c.put(shell,res.clone());return res;}
-    catch{return (await c.match(shell))||Response.error();}finally{clearTimeout(timer);}
+    catch{return cached||Response.error();}finally{clearTimeout(timer);}
   })());
 });

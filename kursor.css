@@ -373,3 +373,12 @@ img[data-k4-photo][hidden],#groupPhotoStatus[hidden]{display:none!important}img[
 
 /* 4.7 mobile answer editor */
 .k47-counter-label{min-width:0}.k47-counter{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center;max-width:280px}.k47-counter input{min-width:0;width:100%;text-align:center;font-size:16px!important;font-variant-numeric:tabular-nums}.k47-counter button{min-width:44px;min-height:44px;font-size:22px;line-height:1;padding:0}.k47-counter-label{display:flex;flex-direction:column;gap:6px}#answerEditForm select{width:100%;min-width:0;font-size:16px}#answerEditStatus{overflow-wrap:anywhere}
+
+/* 4.8 — winter overlay; independent of palette, no pointer interception. */
+.k48-winter-art{display:none}.k43-season-band[data-season=winter] .k48-other-art{display:none}.k43-season-band[data-season=winter] .k48-winter-art{display:block;color:#528dc2;filter:drop-shadow(0 1px 0 #fff8)}
+.k43-season-band[data-season=winter]{background:linear-gradient(112deg,color-mix(in srgb,#8dc8f6 24%,var(--surface)),var(--surface));border-color:#85b7df88}
+#k48Snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:18;contain:strict;user-select:none}#k48Snow[hidden]{display:none!important}.k48-flake{position:absolute;left:var(--x);top:-30px;font:var(--s)/1 system-ui,sans-serif;color:#f2fbff;text-shadow:0 0 2px #4e8fb9,0 1px 1px #4e8fb9;opacity:.63;animation:k48Snowfall var(--d) linear var(--delay) infinite;pointer-events:none}
+@keyframes k48Snowfall{from{transform:translate3d(0,-20px,0) rotate(0)}to{transform:translate3d(24px,calc(100vh + 60px),0) rotate(120deg)}}
+@media(max-width:850px){.k48-flake:nth-child(n+9){display:none}.k43-season-band[data-season=winter] .k48-winter-art{width:82px;height:68px}.k43-season-band{padding:15px;gap:8px}.k4-tabs{max-width:100%;overflow-x:auto}.k4-tabs button{flex-shrink:0}}
+@media(prefers-reduced-motion:reduce){.k48-flake{display:none!important}}
+:root.k48-paused .k48-flake{animation-play-state:paused}
